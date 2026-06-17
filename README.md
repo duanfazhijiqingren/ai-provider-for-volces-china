@@ -5,8 +5,8 @@
 ## 功能特性
 
 - 集成火山方舟 API（兼容 OpenAI API）
-- 支持文本生成模型（GPT-4、GPT-4o、GPT-5、Qwen、Llama 等）
-- 支持图像生成模型（DALL-E、GPT Image）
+- 支持文本生成模型（Qwen、Llama、Mixtral、Falcon 等开源模型）
+- 支持图像生成模型（根据您在火山方舟部署的模型而定）
 - 自动发现模型元数据
 - API Key 认证方式
 
@@ -32,11 +32,20 @@
 您可以从 [火山方舟控制台](https://ark.volces.com/) 获取 API Key。
 
 ### 支持的模型
-- GPT-4、GPT-4 Turbo、GPT-4o、GPT-5
-- Qwen 系列模型
-- Llama 系列模型
-- DALL-E 2、DALL-E 3
-- GPT Image 模型
+
+火山方舟支持多种开源模型，具体可用模型取决于您在火山方舟控制台中部署的模型：
+
+**文本生成模型：**
+- Qwen 系列（Qwen-7B、Qwen-14B、Qwen-72B 等）
+- Llama 系列（Llama 2、Llama 3 等）
+- Mixtral 系列
+- Falcon 系列
+- 其他开源大语言模型
+
+**图像生成模型：**
+- 支持通过火山方舟部署的图像生成模型
+
+插件会自动发现您在火山方舟中可用的所有模型。
 
 ## 开发说明
 

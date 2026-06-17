@@ -14,8 +14,8 @@
 此插件为 WordPress AI Client 提供了一个 AI Provider 实现，使您能够将火山方舟 AI 服务集成到 WordPress 中。
 
 **主要功能:**
-- 支持文本生成模型（GPT-4、GPT-4o、GPT-5、Qwen、Llama 等）
-- 支持图像生成模型（DALL-E、GPT Image）
+- 支持文本生成模型（Qwen、Llama、Mixtral、Falcon 等开源模型）
+- 支持图像生成模型（根据您在火山方舟部署的模型而定）
 - 自动发现火山方舟支持的模型
 - 兼容 OpenAI API 协议
 
@@ -38,13 +38,20 @@
 您可以从 [火山方舟控制台](https://ark.volces.com/) 获取 API Key。
 
 ### 支持的模型
-此插件支持火山方舟平台上的所有模型，包括：
-- GPT-4、GPT-4 Turbo、GPT-4o、GPT-5
-- Qwen 系列模型
-- Llama 系列模型
-- Mixtral 系列模型
-- DALL-E 2、DALL-E 3
-- GPT Image 模型
+
+火山方舟支持多种开源模型，具体可用模型取决于您在火山方舟控制台中部署的模型：
+
+**文本生成模型：**
+- Qwen 系列（Qwen-7B、Qwen-14B、Qwen-72B 等）
+- Llama 系列（Llama 2、Llama 3 等）
+- Mixtral 系列
+- Falcon 系列
+- 其他开源大语言模型
+
+**图像生成模型：**
+- 支持通过火山方舟部署的图像生成模型
+
+插件会自动发现您在火山方舟中可用的所有模型。
 
 == 常见问题 ==
 
