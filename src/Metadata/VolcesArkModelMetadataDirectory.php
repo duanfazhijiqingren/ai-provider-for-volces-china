@@ -154,10 +154,12 @@ class VolcesArkModelMetadataDirectory extends AbstractOpenAiCompatibleModelMetad
                     }
 
                     if (
-                        str_starts_with($modelId, 'gpt-') ||
                         str_starts_with($modelId, 'qwen-') ||
                         str_starts_with($modelId, 'llama-') ||
-                        str_starts_with($modelId, 'mixtral-')
+                        str_starts_with($modelId, 'mixtral-') ||
+                        str_starts_with($modelId, 'falcon-') ||
+                        str_starts_with($modelId, 'mistral-') ||
+                        str_starts_with($modelId, 'internlm-')
                     ) {
                         if (self::supportsMultimodalInput($modelId)) {
                             return new ModelMetadata(
@@ -197,7 +199,7 @@ class VolcesArkModelMetadataDirectory extends AbstractOpenAiCompatibleModelMetad
     private static function supportsMultimodalInput(string $modelId): bool
     {
         return (bool) preg_match(
-            '/^(gpt-4(?:-turbo|-vision)?|gpt-4o|gpt-5)/',
+            '/^(qwen-vl|qwen-vl-plus|llama-3-.*-vision|internlm-xcomposer)/',
             $modelId
         );
     }
@@ -223,37 +225,24 @@ class VolcesArkModelMetadataDirectory extends AbstractOpenAiCompatibleModelMetad
             return -1;
         }
 
-        if (str_starts_with($aId, 'gpt-') && !str_starts_with($bId, 'gpt-')) {
-            return -1;
-        }
-        if (str_starts_with($bId, 'gpt-') && !str_starts_with($aId, 'gpt-')) {
-            return 1;
+        $openSourcePrefixes = ['qwen-', 'llama-', 'mixtral-', 'falcon-', 'mistral-', 'internlm-'];
+        
+        $aHasPrefix = false;
+        $bHasPrefix = false;
+        foreach ($openSourcePrefixes as $prefix) {
+            if (str_starts_with($aId, $prefix)) {
+                $aHasPrefix = true;
+            }
+            if (str_starts_with($bId, $prefix)) {
+                $bHasPrefix = true;
+            }
         }
 
-        $aMatch = preg_match('/^gpt-([0-9.]+)(-[a-z0-9-]+)?$/', $aId, $aMatches);
-        $bMatch = preg_match('/^gpt-([0-9.]+)(-[a-z0-9-]+)?$/', $bId, $bMatches);
-        if ($aMatch && !$bMatch) {
+        if ($aHasPrefix && !$bHasPrefix) {
             return -1;
         }
-        if ($bMatch && !$aMatch) {
+        if ($bHasPrefix && !$aHasPrefix) {
             return 1;
-        }
-        if ($aMatch && $bMatch) {
-            $aVersion = $aMatches[1];
-            $bVersion = $bMatches[1];
-            if (version_compare($aVersion, $bVersion, '>')) {
-                return -1;
-            }
-            if (version_compare($bVersion, $aVersion, '>')) {
-                return 1;
-            }
-
-            if (!isset($aMatches[2]) && isset($bMatches[2])) {
-                return -1;
-            }
-            if (!isset($bMatches[2]) && isset($aMatches[2])) {
-                return 1;
-            }
         }
 
         return strcmp($a->getId(), $b->getId());
